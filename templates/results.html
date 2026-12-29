@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <title>Student Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Result Management</h1>
+
+    <a href="{{ url_for('students') }}">
+        Back to Dashboard
+    </a>
+
+    <h2>Final Results</h2>
+
+    <table>
+
+        <tr>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Exam</th>
+            <th>Total Marks</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+            <th>Result</th>
+        </tr>
+
+        {% for result in results %}
+
+        <tr>
+
+            <td>{{ result.roll_no }}</td>
+
+            <td>{{ result.name }}</td>
+
+            <td>{{ result.exam_name }}</td>
+
+            <td>
+                {{ result.total }}/{{ result.maximum }}
+            </td>
+
+            <td>{{ result.percentage }}%</td>
+
+            <td>{{ result.grade }}</td>
+
+            <td>
+                {% if result.status == "PASS" %}
+                    <span class="pass">PASS</span>
+                {% else %}
+                    <span class="fail">FAIL</span>
+                {% endif %}
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">
+                No student results available.
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

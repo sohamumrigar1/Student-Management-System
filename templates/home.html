@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+    <title>Student Management System</title>
+    
+    <style>
+        .hero {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .hero .btn {
+            display: inline-block;
+            margin: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/login">Admin Login</a>
+    </div>
+
+    <div class="container hero">
+
+        <h1>Welcome to Student Management System</h1>
+
+        <p>
+            Manage student records, attendance, marks and results
+            easily in one place.
+        </p>
+
+        <a href="/login" class="btn">
+            Admin Login
+        </a>
+
+    </div>
+
+</body>
+</html>

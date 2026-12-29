@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .message {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Attendance Management</h1>
+
+    <a href="{{ url_for('students') }}">Back to Dashboard</a>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <h2>Mark Attendance</h2>
+
+    <form method="POST">
+
+        <label>Select Student</label>
+
+        <select name="student_id" required>
+
+            <option value="">Select Student</option>
+
+            {% for student in students %}
+
+            <option value="{{ student.id }}">
+                {{ student.roll_no }} - {{ student.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Attendance Date</label>
+
+        <input type="date"
+               name="attendance_date"
+               required>
+
+        <label>Attendance Status</label>
+
+        <select name="status" required>
+
+            <option value="Present">Present</option>
+
+            <option value="Absent">Absent</option>
+
+        </select>
+
+        <button type="submit">Submit Attendance</button>
+
+    </form>
+
+    <h2>Attendance Records</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Roll Number</th>
+            <th>Student Name</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for record in records %}
+
+        <tr>
+            <td>{{ record.id }}</td>
+            <td>{{ record.roll_no }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.attendance_date }}</td>
+            <td>{{ record.status }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="5">No attendance records found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

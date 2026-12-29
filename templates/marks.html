@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <title>Student Marks Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .message {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Marks Management</h1>
+
+    <a href="{{ url_for('students') }}">Back to Dashboard</a>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <h2>Add Student Marks</h2>
+
+    <form method="POST">
+
+        <label>Select Student</label>
+
+        <select name="student_id" required>
+
+            <option value="">Select Student</option>
+
+            {% for student in students %}
+
+            <option value="{{ student.id }}">
+                {{ student.roll_no }} - {{ student.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>Exam Name</label>
+
+        <select name="exam_name" required>
+            <option value="">Select Exam</option>
+            <option value="Internal">Internal</option>
+            <option value="Mid-Semester">Mid-Semester</option>
+            <option value="External">External</option>
+        </select>
+
+        <label>Subject</label>
+
+        <input type="text"
+               name="subject"
+               placeholder="Example: Python"
+               required>
+
+        <label>Marks Obtained</label>
+
+        <input type="number"
+               name="marks_obtained"
+               placeholder="Enter obtained marks"
+               min="0"
+               step="0.01"
+               required>
+
+        <label>Maximum Marks</label>
+
+        <input type="number"
+               name="max_marks"
+               placeholder="Example: 100"
+               min="0.01"
+               step="0.01"
+               required>
+
+        <button type="submit">Save Marks</button>
+
+    </form>
+
+    <h2>Student Marks Records</h2>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Exam</th>
+            <th>Subject</th>
+            <th>Obtained</th>
+            <th>Maximum</th>
+        </tr>
+
+        {% for record in records %}
+
+        <tr>
+            <td>{{ record.id }}</td>
+            <td>{{ record.roll_no }}</td>
+            <td>{{ record.name }}</td>
+            <td>{{ record.exam_name }}</td>
+            <td>{{ record.subject }}</td>
+            <td>{{ record.marks_obtained }}</td>
+            <td>{{ record.max_marks }}</td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="7">No marks records found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
